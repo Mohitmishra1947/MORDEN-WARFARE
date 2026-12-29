@@ -100,5 +100,13 @@
 npm test         # Run unit & UI tests with Vitest
 npm run typecheck
 npm run lint
-npm run build    # Build production bundle
+npm run build       # Build full-stack production bundle
+npm run build:pages # Build static export (out/) for GitHub Pages
 ```
+
+## Deploying to GitHub Pages
+
+1. Push the repository to GitHub (includes `.github/workflows/deploy.yml`).
+2. In your GitHub repository, open **Settings → Pages**.
+3. Under **Build and deployment → Source**, select **GitHub Actions** (instead of "Deploy from a branch", which renders `README.md`).
+4. The workflow builds the Next.js static export into `out/` and publishes the live website to `https://<username>.github.io/MORDEN-WARFARE/`.
