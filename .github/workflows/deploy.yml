@@ -17,9 +17,28 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      pages_workflow_enabled: ${{ steps.check_pages.outputs.workflow_enabled }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Check GitHub Pages configuration
+        id: check_pages
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          STATUS=$(curl -s -o /tmp/pages.json -w "%{http_code}" \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "${{ github.api_url }}/repos/${{ github.repository }}/pages")
+          echo "Pages API HTTP status: $STATUS"
+          if [ "$STATUS" = "200" ] && grep -q '"build_type"[[:space:]]*:[[:space:]]*"workflow"' /tmp/pages.json; then
+            echo "workflow_enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "workflow_enabled=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::GitHub Pages is not set to Source: GitHub Actions yet. Enable it at https://github.com/${{ github.repository }}/settings/pages"
+          fi
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -34,11 +53,13 @@ jobs:
         run: npm run build:pages
 
       - name: Upload Pages artifact
+        if: steps.check_pages.outputs.workflow_enabled == 'true'
         uses: actions/upload-pages-artifact@v3
         with:
           path: ./out
 
   deploy:
+    if: needs.build.outputs.pages_workflow_enabled == 'true'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
