@@ -1,6 +1,8 @@
-name: Deploy MORDEN WARFARE to GitHub Pages (Actions)
+name: Deploy MORDEN WARFARE to GitHub Pages
 
 on:
+  push:
+    branches: ["main"]
   workflow_dispatch:
 
 permissions:
