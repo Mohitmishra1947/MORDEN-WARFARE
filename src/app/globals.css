@@ -1,0 +1,104 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-charcoal-700;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #0b0d10;
+    color: #f1f5f9;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #11141a;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #262d3a;
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #343d4f;
+  }
+}
+
+@keyframes mw-reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes mw-quote-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.55);
+  }
+  100% {
+    box-shadow: 0 0 0 6px rgba(59, 130, 246, 0);
+  }
+}
+
+@layer utilities {
+  .mw-reveal {
+    animation: mw-reveal-up 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .mw-stagger-1 {
+    animation-delay: 40ms;
+  }
+  .mw-stagger-2 {
+    animation-delay: 90ms;
+  }
+  .mw-stagger-3 {
+    animation-delay: 140ms;
+  }
+  .mw-stagger-4 {
+    animation-delay: 190ms;
+  }
+  .mw-stagger-5 {
+    animation-delay: 240ms;
+  }
+  .mw-stagger-6 {
+    animation-delay: 290ms;
+  }
+
+  .mw-interactive {
+    @apply transition-all duration-150 ease-out active:scale-[0.985];
+  }
+
+  .mw-quote-active {
+    animation: mw-quote-pulse 700ms ease-out 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .mw-reveal {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .mw-interactive {
+    transition: none !important;
+    transform: none !important;
+  }
+}
